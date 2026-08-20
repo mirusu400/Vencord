@@ -52,7 +52,8 @@ export default definePlugin({
         },
         // "Switch Accounts" modal refuses to open the login flow once 5 accounts are stored
         {
-            find: "MULTI_ACCOUNT_SWITCH_LANDING",
+            // the bare enum name also lives in the analytics constants module, so qualify it
+            find: "ImpressionNames.MULTI_ACCOUNT_SWITCH_LANDING",
             replacement: [
                 {
                     // onClick of the "Add Account" button: length >= 5 ? showError() : openLogin()
